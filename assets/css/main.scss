@@ -19,7 +19,7 @@ main {
     justify-content: center;
     box-sizing: border-box;
     width: 100%;
-    background: linear-gradient(to right, #E0DAE7 0%, #ffffff 25%, #ffffff 75%, #E0DAE7 100%);
+    background: linear-gradient(to right, #EDE8E8 0%, #ffffff 25%, #ffffff 75%, #EDE8E8 100%);
 }
 
 /* Common headers */
@@ -65,7 +65,7 @@ h1 {
 
 .section-style {
     padding: 20px 0px 40px 0px;
-    border-bottom: 2px solid #E0DAE7;
+    border-bottom: 2px solid rgba(77, 106, 81, 0.5);
     box-sizing: border-box;
     color: #333;
 }
@@ -106,7 +106,7 @@ h1 {
 .project, .skill {
     padding: 20px;
     border-radius: 10px;
-    background: linear-gradient(to bottom right, white 0%, #C0B4CF 100%);
+    background: linear-gradient(to bottom right, white 0%, #A6BDC9 100%);
     display: flex;
     align-content: center;
     position: relative;
@@ -195,7 +195,7 @@ table.skill-table td:first-child {
 
 .project:hover .read-more, .skill:hover .read-more {
     text-decoration: underline;
-    color: #707F99;
+    color: #4D6A51;
 }
 
 /* Lists */
@@ -223,12 +223,12 @@ table.skill-table td:first-child {
     top: 0.05em;
     width: 10px;
     height: 1em;
-    background: linear-gradient(to left, #707F99 0%, rgba(215, 206, 222, 0.4) 20%,  transparent 100%);
+    background: linear-gradient(to left, #4D6A51 0%, rgba(166, 189, 201, 0.4) 20%,  transparent 100%);
 }
 
 .gradient-list:not(.visible) li {
   animation-play-state: paused;
-}
+}       
 
 .gradient-list.visible li {
   animation-play-state: running;
@@ -263,7 +263,7 @@ table.skill-table td:first-child {
     transform: translateY(-50%);
     width: 5.5px;
     height: 5.5px;
-    background-color: #707F99;
+    background-color: #4D6A51;
     border-radius: 50%;
     display: block;
     box-sizing: content-box;
@@ -277,7 +277,7 @@ nav {
     top: 0;
     left: 0;
     width: 100%;
-    background: linear-gradient(to bottom, #E0DAE7 0%, #F5F3F7 25%, #F5F3F7 75%, #E0DAE7 100%);
+    background: #E5ECF0;
     height: 60px;
     padding: 0;
     line-height: 60px;
@@ -315,7 +315,7 @@ nav ul li a {
 }
 
 nav ul li a:hover {
-    color: #707F99;
+    color: #4D6A51;
 }
 
 /* Project page and skill page */
@@ -325,7 +325,7 @@ nav ul li a:hover {
     margin: 40px auto;
     padding: 40px;
     box-sizing: border-box;
-    background: linear-gradient(to bottom right, white 0%, #E0DAE7 100%);
+    background: linear-gradient(to bottom right, white 0%, #A6BDC9 100%);
     border-radius: 15px;
     color: #333;
 
@@ -345,7 +345,7 @@ nav ul li a:hover {
 
 .project-page h2, .skill-page h2 {
     color: #333;
-    border-bottom: 2px solid #E0DAE7;
+    border-bottom: 2px solid rgba(77, 106, 81, 0.5);
     padding-bottom: 20px;
     margin-top: 0;
     margin-bottom: 0;
@@ -388,7 +388,7 @@ nav ul li a:hover {
 }
 
 .project-page a:hover, .skill-page a:hover {
-    color: #707F99;
+    color: #4D6A51;
 }
 
 .project-page .back-link, .skill-page .back-link {
@@ -409,7 +409,7 @@ nav ul li a:hover {
 }
 
 .dark-link:hover {
-    color: #707F99;
+    color: #4D6A51;
 }
 
 /* Images */
@@ -467,7 +467,7 @@ nav ul li a:hover {
 .small-text {
     font-size: 11px;
     margin: 0;
-    color: #CBC1D7;
+    color: #4D6A51;
 }
 
 .no-top-margin {
@@ -481,7 +481,7 @@ nav ul li a:hover {
 /* Media Queries */
 @media (max-width: 1200px) {
     main {
-        background: linear-gradient(to right, #E0DAE7 0%, #ffffff 15%, #ffffff 85%, #E0DAE7 100%);
+        background: linear-gradient(to right, #EDE8E8 0%, #ffffff 15%, #ffffff 85%, #EDE8E8 100%);
     }
 
     .container {

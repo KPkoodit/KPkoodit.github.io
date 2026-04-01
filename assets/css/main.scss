@@ -1,13 +1,24 @@
 ---
 ---
 
+/* Colors */
+$white: #ffffff;
+$text-color: #333;
+$box-color: #DECFD5;
+$main-background-color: #BDB2BD;
+$dark-highlight-color: #4D6A51;
+
+/* Box sizing reset */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
 /* Body styling */
 body {
     position: relative;
     flex-direction: column;
     display: flex;
     align-content: center;
-    box-sizing: border-box;
     margin: 0;
     padding: 0;
     font-family: 'Source Sans 3', sans-serif;
@@ -17,9 +28,8 @@ main {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    box-sizing: border-box;
     width: 100%;
-    background: linear-gradient(to right, #E4DDDD 0%, #ffffff 25%, #ffffff 75%, #E4DDDD 100%);
+    background: linear-gradient(to right, $main-background-color 0%, rgba($main-background-color, 0.10) 25%, rgba($main-background-color, 0.10) 75%, $main-background-color 100%);
 }
 
 /* Common headers */
@@ -33,7 +43,7 @@ h1 {
 }
 
 /* Mixins */
-@mixin shadow($light: rgba(255, 255, 255, 0.8), $dark: rgba(0, 0, 0, 0.26)) {
+@mixin shadow($light: rgba($white, 0.8), $dark: rgba(0, 0, 0, 0.26)) {
     box-shadow: 
         5px 5px 16px $dark,
         -5px -5px 16px $light;
@@ -49,14 +59,12 @@ h1 {
     flex: 1 1 auto;
     max-width: 680px;
     margin: 0 auto;
-    padding: 60px 40px 0 40px;
-    box-sizing: border-box;
+    padding: 60px 40px 0;
 }
 
 .container h1 {
     margin-bottom: 20px;
     padding: 20px 0;
-    box-sizing: border-box;
 }
 
 .project-content h3 {
@@ -64,15 +72,13 @@ h1 {
 }
 
 .section-style {
-    padding: 20px 0px 40px 0px;
-    border-bottom: 2px solid rgba(77, 106, 81, 0.5);
-    box-sizing: border-box;
-    color: #333;
+    padding: 20px 0 40px;
+    border-bottom: 2px solid rgba($dark-highlight-color, 0.5);
+    color: $text-color;
 }
 
 .first-section p {
     padding: 0 10% 0 30%;
-    box-sizing: border-box;
 }
 
 .description-p {
@@ -81,10 +87,8 @@ h1 {
 
 .no-bottom-line-section {
     border-bottom: none;
-    padding-bottom: 0;
     text-align: center;
-    padding-top: 20px;
-    padding-bottom: 20px;
+    padding: 20px 0;
 }
 
 .projects-grid {
@@ -92,7 +96,6 @@ h1 {
     grid-template-columns: repeat(auto-fit, minmax(60%, 1fr));
     gap: 40px;
     border-radius: 10px;
-    box-sizing: border-box;
 }
 
 .skills-grid {
@@ -100,17 +103,15 @@ h1 {
     grid-template-columns: repeat(auto-fit, minmax(30%, 1fr));
     gap: 40px;
     border-radius: 10px;
-    box-sizing: border-box;
 }
 
 .project, .skill {
     padding: 20px;
     border-radius: 10px;
-    background: linear-gradient(to bottom right, white 0%, #A6BDC9 100%);
+    background: $box-color;
     display: flex;
     align-content: center;
     position: relative;
-    box-sizing: border-box;
     cursor: pointer;
 
     @include shadow();
@@ -139,43 +140,36 @@ h1 {
 .project-link, .skill-link {
   text-decoration: none;
   color: inherit;
-  display: block;
   display: flex;
   align-content: center;
-  box-sizing: border-box;
   width: 100%;
   height: 100%;
 }
 
 .project-content {
-    background: #ffffff;
+    background: $white;
     padding: 20px;
     border-radius: 8px;
     width: 100%;
     height: 100%;
     margin: 0 auto;
-    box-sizing: border-box;
-    background-color: rgba(255, 255, 255, 0.7);
-    box-shadow: 0 0 12px 12px rgba(255, 255, 255, 0.7);
+    box-shadow: 0 0 12px 12px $white;
 }
 
 .skill-content {
     display: flex;
     flex-direction: column;
-    background: #ffffff;
+    background: $white;
     padding: 20px 0;
     border-radius: 8px;
     width: 100%;
     height: 100%;
     margin: 0 auto;
-    box-sizing: border-box;
-    background-color: rgba(255, 255, 255, 0.7);
-    box-shadow: 0 0 12px 12px rgba(255, 255, 255, 0.7);
+    box-shadow: 0 0 12px 12px $white;
 }
 
 .skill-content h3, .skill-content p {
     margin: 0;
-    box-sizing: border-box;
     padding: 0 20px;
     width: 100%;
 }
@@ -195,7 +189,7 @@ table.skill-table td:first-child {
 
 .project:hover .read-more, .skill:hover .read-more {
     text-decoration: underline;
-    color: #4D6A51;
+    color: $dark-highlight-color;
 }
 
 /* Lists */
@@ -203,7 +197,6 @@ table.skill-table td:first-child {
     padding-left: 20px;
     margin: 0;
     list-style: none;
-    box-sizing: border-box;
 }
 
 .gradient-list li {
@@ -223,7 +216,7 @@ table.skill-table td:first-child {
     top: 0.05em;
     width: 10px;
     height: 1em;
-    background: linear-gradient(to left, #4D6A51 0%, rgba(166, 189, 201, 0.4) 20%,  transparent 100%);
+    background: linear-gradient(to left, $dark-highlight-color 0%, rgba($dark-highlight-color, 0.4) 20%,  transparent 100%);
 }
 
 .gradient-list:not(.visible) li {
@@ -263,7 +256,7 @@ table.skill-table td:first-child {
     transform: translateY(-50%);
     width: 5.5px;
     height: 5.5px;
-    background-color: #4D6A51;
+    background-color: $dark-highlight-color;
     border-radius: 50%;
     display: block;
     box-sizing: content-box;
@@ -277,12 +270,11 @@ nav {
     top: 0;
     left: 0;
     width: 100%;
-    background: #E5ECF0;
+    background: $white;
     height: 60px;
     padding: 0;
     line-height: 60px;
     z-index: 100;
-    box-sizing: border-box;
 
     @include bottom-shadow();
 }
@@ -294,28 +286,25 @@ nav ul {
     list-style: none;
     padding: 0;
     margin: 0;
-    box-sizing: border-box;
 }
 
 nav ul li {
     white-space: nowrap;
     margin: 0 20px;
-    box-sizing: border-box;
 }
 
 nav ul li a {
-    color: #333;
+    color: $text-color;
     text-decoration: none;
     font-weight: bold;
     font-size: large;
     transition: color 0.3s ease-in-out;
-    box-sizing: border-box;
     font-family: 'Source Serif 4', serif;
     font-weight: 600;
 }
 
 nav ul li a:hover {
-    color: #4D6A51;
+    color: $dark-highlight-color;
 }
 
 /* Project page and skill page */
@@ -324,45 +313,36 @@ nav ul li a:hover {
     max-width: 680px;
     margin: 40px auto;
     padding: 40px;
-    box-sizing: border-box;
-    background: linear-gradient(to bottom right, white 0%, #A6BDC9 100%);
+    background: $box-color;
     border-radius: 15px;
-    color: #333;
+    color: $text-color;
 
     @include shadow();
 }
 
 .page-content {
-    padding: 20px 40px 0 40px;
-    background-color: rgba(255, 255, 255, 0.8);
-    box-shadow: 0 0 12px 30px rgba(255, 255, 255, 0.8);
-}
-
-.white-background {
-    background: #ffffff;
-    box-shadow: 0 0 12px 30px rgba(255, 255, 255, 0.8);
+    padding: 20px 40px 0;
+    background: $white;
+    box-shadow: 0 0 12px 30px $white;
 }
 
 .project-page h2, .skill-page h2 {
-    color: #333;
+    color: $text-color;
     border-bottom: 2px solid rgba(77, 106, 81, 0.5);
     padding-bottom: 20px;
     margin-top: 0;
     margin-bottom: 0;
-    box-sizing: border-box;
 }
 
 .project-page h3 {
     margin-top: 20px;
-    box-sizing: border-box;
 }
 
 .project-page-project-content {
-    background: #ffffff;
+    background: $white;
     padding: 20px;
     border-radius: 8px;
     margin: 10px auto;
-    box-sizing: border-box;
 }
 
 .skill-page-container {
@@ -379,16 +359,15 @@ nav ul li a:hover {
 
 .skill-page li {
     list-style: none;
-    box-sizing: border-box;
 }
 
 /* Links */
 .project-page a, .skill-page a {
-    color: #333;
+    color: $text-color;
 }
 
 .project-page a:hover, .skill-page a:hover {
-    color: #4D6A51;
+    color: $dark-highlight-color;
 }
 
 .project-page .back-link, .skill-page .back-link {
@@ -396,8 +375,7 @@ nav ul li a:hover {
     margin-top: 40px;
     text-decoration: none;
     text-align: center;
-    color: #333;
-    box-sizing: border-box;
+    color: $text-color;
 }
 
 .project-page .back-link:hover, .skill-page .back-link:hover {
@@ -405,11 +383,11 @@ nav ul li a:hover {
 }
 
 .dark-link {
-    color: #333;
+    color: $text-color;
 }
 
 .dark-link:hover {
-    color: #4D6A51;
+    color: $dark-highlight-color;
 }
 
 /* Images */
@@ -467,7 +445,7 @@ nav ul li a:hover {
 .small-text {
     font-size: 11px;
     margin: 0;
-    color: #4D6A51;
+    color: $dark-highlight-color;
 }
 
 .no-top-margin {
@@ -481,12 +459,12 @@ nav ul li a:hover {
 /* Media Queries */
 @media (max-width: 1200px) {
     main {
-        background: linear-gradient(to right, #E4DDDD 0%, #ffffff 15%, #ffffff 85%, #E4DDDD 100%);
+        background: linear-gradient(to right, $main-background-color 0%, rgba($main-background-color, 0.1) 20%, rgba($main-background-color, 0.1) 80%, $main-background-color 100%);
     }
 
     .container {
         max-width: 600px;
-        padding: 60px 40px 0 40px;
+        padding: 60px 40px 0;
     }
 
     .project-page, .skill-page {
@@ -497,7 +475,7 @@ nav ul li a:hover {
     }
 
     .page-content {
-        padding: 20px 20px 0 20px;
+        padding: 20px 20px 0;
     }
 
     .project-image {
@@ -526,7 +504,7 @@ nav ul li a:hover {
 
 @media (max-width: 880px) {
     main {
-        background: #ffffff;
+        background: rgba($main-background-color, 0.1);
     }
 }
 
@@ -541,7 +519,7 @@ nav ul li a:hover {
     }
 
     section {
-        padding: 0 0 40px 0;
+        padding: 0 0 40px;
     }
 
     .first-section p {
@@ -553,7 +531,6 @@ nav ul li a:hover {
     }
 
     .skill-content h3, .skill-content p {
-        box-sizing: border-box;
         padding: 0 20px;
         width: 100%;
     }

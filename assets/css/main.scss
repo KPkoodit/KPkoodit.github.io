@@ -6,7 +6,7 @@ $white: #ffffff;
 $text-color: #333;
 $box-color: #DECFD5;
 $main-background-color: #BDB2BD;
-$dark-highlight-color: #4D6A51;
+$dark-highlight-color: #5E8263;
 
 /* Box sizing reset */
 *, *::before, *::after {
@@ -328,7 +328,7 @@ nav ul li a:hover {
 
 .project-page h2, .skill-page h2 {
     color: $text-color;
-    border-bottom: 2px solid rgba(77, 106, 81, 0.5);
+    border-bottom: 2px solid rgba($dark-highlight-color, 0.5);
     padding-bottom: 20px;
     margin-top: 0;
     margin-bottom: 0;
